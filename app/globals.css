@@ -16,3 +16,5 @@ body{font-size:16px;background:#fbfcf8}
 @media(max-width:760px){.hero{min-height:560px;align-items:flex-end}.heroimg{background-image:linear-gradient(0deg,#10291ffa 35%,#10291f55),url('/images/rolls.jpg')}
 .grid{grid-template-columns:1fr 1fr;gap:12px}.ct{padding:14px}.ct h3{font-size:15px}.ct p{display:none}.pic{aspect-ratio:4/3}.pic img{object-fit:cover}
 .wrap{width:calc(100% - 32px)}footer{padding-bottom:90px}}
+
+.chatinput button:disabled{opacity:.5;cursor:not-allowed}.msgs .typing{color:var(--muted);font-style:italic}.msgs .chaterror{color:#9b2c1f}.msgs p{white-space:pre-wrap}

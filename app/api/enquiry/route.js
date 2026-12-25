@@ -11,6 +11,12 @@ export async function POST(req) {
   if (!webhook) {
     return Response.json({ error: 'Enquiries are not configured yet.' }, { status: 503 });
   }
+  if (!/^https:\/\/script\.google\.com\/macros\/s\/[\w-]+\/exec$/.test(webhook.trim())) {
+    console.error(
+      'GOOGLE_SHEET_WEBHOOK_URL must be the Apps Script Web app URL (https://script.google.com/macros/s/.../exec), not the spreadsheet URL.'
+    );
+    return Response.json({ error: 'Enquiries are not configured yet.' }, { status: 503 });
+  }
 
   let body;
   try {
@@ -43,7 +49,7 @@ export async function POST(req) {
   for (const [key, value] of Object.entries(data)) row[key] = sheetSafe(value);
 
   try {
-    const res = await fetch(webhook, {
+    const res = await fetch(webhook.trim(), {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify(row),

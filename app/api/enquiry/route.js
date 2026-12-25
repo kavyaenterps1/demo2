@@ -7,11 +7,12 @@ function sheetSafe(value) {
 }
 
 export async function POST(req) {
-  const webhook = process.env.GOOGLE_SHEET_WEBHOOK_URL;
+  let webhook = process.env.GOOGLE_SHEET_WEBHOOK_URL?.trim();
   if (!webhook) {
     return Response.json({ error: 'Enquiries are not configured yet.' }, { status: 503 });
   }
-  if (!/^https:\/\/script\.google\.com\/macros\/s\/[\w-]+\/exec$/.test(webhook.trim())) {
+  if (!/^https?:\/\//.test(webhook)) webhook = `https://${webhook}`;
+  if (!/^https:\/\/script\.google\.com\/macros\/s\/[\w-]+\/exec$/.test(webhook)) {
     console.error(
       'GOOGLE_SHEET_WEBHOOK_URL must be the Apps Script Web app URL (https://script.google.com/macros/s/.../exec), not the spreadsheet URL.'
     );
@@ -49,7 +50,7 @@ export async function POST(req) {
   for (const [key, value] of Object.entries(data)) row[key] = sheetSafe(value);
 
   try {
-    const res = await fetch(webhook.trim(), {
+    const res = await fetch(webhook, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify(row),

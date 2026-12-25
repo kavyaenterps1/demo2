@@ -3,6 +3,7 @@
 
 summary::-webkit-details-marker{display:none}
 .formerror{color:#a33a2a;font-size:14px;margin:12px 0 0}
+.formsuccess{color:#1f4d36;font-size:14px;margin:12px 0 0;font-weight:600}
 
 /* design refresh */
 body{font-size:16px;background:#fbfcf8}
